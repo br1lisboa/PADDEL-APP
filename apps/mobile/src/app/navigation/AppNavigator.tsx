@@ -1,8 +1,8 @@
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { RootStackParamList } from "./types";
 import Home from "../../features/home";
-import Login from "../../features/login";
-import Register from "../../features/register";
+import Login from "../../features/auth/presentation/login";
+import Register from "../../features/auth/presentation/register";
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 

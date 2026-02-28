@@ -1,11 +1,16 @@
 // apps/mobile/src/shared/theme/theme.ts
 
-import { MD3LightTheme } from "react-native-paper";
-import { colors } from "./token";
+import { configureFonts, MD3LightTheme } from "react-native-paper";
+import { colors, fontFamily, fontWeight } from "./token";
 
 export const appTheme = {
   ...MD3LightTheme,
 
+  fonts: configureFonts({
+    config: {
+      fontFamily: fontFamily.regular,
+    },
+  }),
   // Paper multiplica roundness internamente:
   // Buttons: roundness * 5, Chips: roundness * 2, etc.
   // Con 4: botones=20, chips=8, inputs=4 → buen balance

@@ -5,7 +5,11 @@
 
 export const colors = {
   // Paleta de marca (inspirada en el padel)
-  primary: "#1B5E20", // Verde cancha
+  // primary: "#1B5E20", // Verde cancha
+  // primaryLight: "#4C8C4A", // Fondos sutiles, chips, badges
+  // primaryDark: "#003300", // Texto sobre fondo claro
+
+  primary: "#ff8400", // Verde cancha
   primaryLight: "#4C8C4A", // Fondos sutiles, chips, badges
   primaryDark: "#003300", // Texto sobre fondo claro
 
@@ -72,7 +76,13 @@ export const fontWeight = {
   regular: "400" as const,
   medium: "500" as const,
   bold: "700" as const,
-};
+} as const;
+
+export const fontFamily = {
+  regular: "JetBrainsMono-Regular" as const,
+  medium: "JetBrainsMono-Medium" as const,
+  bold: "JetBrainsMono-Bold" as const,
+} as const;
 
 // ── SOMBRAS (CSS boxShadow syntax) ──────────────────────
 
