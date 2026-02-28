@@ -7,10 +7,14 @@ import { RegisterDto } from './dto/register.dto';
 import { PrismaService } from 'src/prisma/prisma.service';
 import * as bcrypt from 'bcryptjs';
 import { LoginDto } from './dto/login.dto';
+import { JwtService } from '@nestjs/jwt';
 
 @Injectable()
 export class AuthService {
-  constructor(private prisma: PrismaService) {}
+  constructor(
+    private prisma: PrismaService,
+    private jwtService: JwtService,
+  ) {}
 
   async registerUser(dto: RegisterDto) {
     const emailExists = await this.prisma.user.findUnique({
@@ -56,7 +60,8 @@ export class AuthService {
       throw new UnauthorizedException('Credenciales invalidas');
 
     const { passwordHash: _, ...user } = userRegistered;
+    const payload = { sub: userRegistered.id, email: userRegistered.email };
 
-    return user;
+    return { accessToken: this.jwtService.sign(payload), user };
   }
 }
