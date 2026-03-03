@@ -8,17 +8,22 @@
     "start": "expo start",
     "ios": "expo run:ios",
     "android": "expo run:android",
-    "prebuild": "expo prebuild"
+    "prebuild": "expo prebuild",
+    "test": "jest"
   },
   "packageManager": "pnpm@10.26.1",
   "dependencies": {
+    "@babel/core": "^7.29.0",
     "@hookform/resolvers": "5.2.2",
     "@react-navigation/native": "7.1.31",
     "@react-navigation/native-stack": "7.14.2",
     "@tanstack/react-query": "^5.90.21",
+    "babel-preset-expo": "~55.0.9",
     "expo": "55.0.2",
     "expo-font": "~55.0.4",
+    "expo-secure-store": "~55.0.8",
     "expo-status-bar": "55.0.4",
+    "jest-expo": "~55.0.9",
     "ky": "^1.14.3",
     "react": "19.2.3",
     "react-hook-form": "7.71.2",
@@ -30,7 +35,19 @@
   },
   "devDependencies": {
     "@dev-plugins/react-query": "^0.4.0",
+    "@types/jest": "^30.0.0",
     "@types/react": "19.2.14",
     "typescript": "5.9.3"
+  },
+  "jest": {
+    "transform": {
+      "\\.[jt]sx?$": [
+        "babel-jest",
+        {
+          "configFile": "./babel.config.js"
+        }
+      ]
+    },
+    "testEnvironment": "node"
   }
 }

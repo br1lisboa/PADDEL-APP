@@ -1,5 +1,9 @@
-import ky, { HTTPError } from "ky";
+import ky, {
+  HTTPError,
+  // NormalizedOptions
+} from "ky";
 import { Platform } from "react-native";
+import { getToken } from "../token-manager";
 
 const PREFIX_URL =
   Platform.OS === "android" ? "http://10.0.2.2:3000" : "http://localhost:3000";
@@ -9,6 +13,7 @@ export const apiClient = ky.create({
   retry: 0,
   hooks: {
     beforeError: [getErrorMessage],
+    beforeRequest: [sendToken],
   },
 });
 
@@ -20,4 +25,13 @@ async function getErrorMessage(error: HTTPError): Promise<HTTPError> {
   } catch (e) {
     return error;
   }
+}
+
+async function sendToken(
+  request: Request,
+  // options: NormalizedOptions,
+): Promise<void> {
+  const token = await getToken();
+  if (!token) return;
+  request.headers.set("Authorization", "Bearer " + token);
 }
