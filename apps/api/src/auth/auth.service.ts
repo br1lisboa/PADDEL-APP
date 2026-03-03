@@ -1,52 +1,37 @@
-import {
-  ConflictException,
-  Injectable,
-  UnauthorizedException,
-} from '@nestjs/common';
+import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { RegisterDto } from './dto/register.dto';
-import { PrismaService } from 'src/prisma/prisma.service';
 import * as bcrypt from 'bcryptjs';
 import { LoginDto } from './dto/login.dto';
 import { JwtService } from '@nestjs/jwt';
+import { UserService } from 'src/users/users.service';
+import { User } from 'generated/prisma/client';
 
 @Injectable()
 export class AuthService {
   constructor(
-    private prisma: PrismaService,
-    private jwtService: JwtService,
+    private readonly jwtService: JwtService,
+    private readonly userService: UserService,
   ) {}
 
-  async registerUser(dto: RegisterDto) {
-    const emailExists = await this.prisma.user.findUnique({
-      where: { email: dto.email },
-    });
-
-    if (emailExists) throw new ConflictException('El email ya esta en uso');
-
+  async registerUser(dto: RegisterDto): Promise<User> {
     const hashedPassword = await bcrypt.hash(dto.password, 10);
 
-    const user = await this.prisma.user.create({
-      data: { email: dto.email, name: dto.name, passwordHash: hashedPassword },
-      select: {
-        id: true,
-        email: true,
-        name: true,
-        avatarUrl: true,
-        createdAt: true,
-      },
+    const user = await this.userService.create({
+      name: dto.name,
+      email: dto.email,
+      hashedPassword,
     });
 
     return user;
   }
 
-  async loginUser(dto: LoginDto) {
+  async loginUser(dto: LoginDto): Promise<{
+    accessToken: string;
+    user: Omit<User, 'passwordHash' | 'createdAt'>;
+  }> {
     const { email, password } = dto;
 
-    const userRegistered = await this.prisma.user.findUnique({
-      where: {
-        email,
-      },
-    });
+    const userRegistered = await this.userService.findByEmail(email);
 
     if (!userRegistered || !userRegistered.passwordHash)
       throw new UnauthorizedException('Credenciales invalidas');
