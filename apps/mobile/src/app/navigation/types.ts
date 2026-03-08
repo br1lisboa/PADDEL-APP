@@ -3,11 +3,21 @@ export type AuthStackParamList = {
   register: undefined;
 };
 
-export type AppStackParamList = {
+export type BottomTabStackParamList = {
   home: undefined;
+  friends: undefined;
+  history: undefined;
+  profileMain: undefined;
 };
 
-type RootStackParamList = AuthStackParamList & AppStackParamList;
+export type ProfileStackParamList = {
+  profile: undefined;
+  editProfile: undefined;
+};
+
+type RootStackParamList = AuthStackParamList &
+  BottomTabStackParamList &
+  ProfileStackParamList;
 declare global {
   namespace ReactNavigation {
     interface RootParamList extends RootStackParamList {}

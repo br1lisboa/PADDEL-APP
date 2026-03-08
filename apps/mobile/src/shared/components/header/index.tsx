@@ -13,16 +13,16 @@ type HeaderType = {
   title: string;
   subTitle?: string;
   customStyles?: StyleProp<ViewStyle>;
+  customLogoStyles?: StyleProp<ViewStyle>;
 };
 
-// TODO pasar a compound components pattern
 export const Header = (props: HeaderType) => {
-  const { title, logo, subTitle, customStyles } = props;
+  const { title, logo, subTitle, customStyles, customLogoStyles } = props;
 
   return (
     <View style={[style.container, customStyles]}>
       {logo && (
-        <View style={style.logo}>
+        <View style={[style.logo, customLogoStyles]}>
           <Text style={style.logoText}>{logo}</Text>
         </View>
       )}
@@ -54,11 +54,13 @@ const style = StyleSheet.create({
   logoText: {
     fontSize: fontSize.xl,
     fontFamily: fontFamily.bold,
+    lineHeight: fontSize.xxl,
   },
 
   title: {
     fontSize: fontSize.xl,
     fontFamily: fontFamily.bold,
+    lineHeight: fontSize.xxl,
   },
 
   subTitle: {

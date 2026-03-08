@@ -6,4 +6,5 @@ export const toDomain = (user: UserResponseModel): UserEntity => ({
   email: user.email,
   name: user.name,
   avatarUrl: user.avatarUrl,
+  createdAt: user.createdAt,
 });

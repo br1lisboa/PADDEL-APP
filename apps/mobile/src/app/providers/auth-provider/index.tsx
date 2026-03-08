@@ -1,7 +1,12 @@
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 import { UserEntity } from "../../../features/auth/domain/user.entity";
-import { removeToken, saveToken } from "../../../shared/api/token-manager";
+import {
+  getToken,
+  removeToken,
+  saveToken,
+} from "../../../shared/api/token-manager";
 import { useQueryClient } from "@tanstack/react-query";
+import { getProfile } from "../../../features/auth/infrastructure/auth.service";
 
 type SignInType = {
   userData: UserEntity;
@@ -43,14 +48,26 @@ const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     }
   }
 
-  // useEffect(() => {
-  //   setIsLoading(true);
-  //   try {
-  //   } catch (error) {
-  //   } finally {
-  //     setIsLoading(false);
-  //   }
-  // }, []);
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function recoverySession() {
+      try {
+        const token = await getToken();
+        if (!token) return;
+        const userRecovered = await getProfile();
+        setUser(userRecovered);
+      } catch (error) {
+        console.warn(error);
+      } finally {
+        setIsLoading(false);
+      }
+    }
+
+    recoverySession();
+
+    return () => controller.abort();
+  }, []);
 
   return (
     <AuthContext

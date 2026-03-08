@@ -18,7 +18,7 @@ function Register() {
 
   return (
     <>
-      <ScreenLayout customStyle={style.container}>
+      <ScreenLayout customStyle={style.container} variant="scrollable">
         <Header
           customStyles={style.header}
           title="Crear cuenta"

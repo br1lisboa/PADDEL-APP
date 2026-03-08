@@ -6,6 +6,7 @@ import {
   LoginResponseModel,
   RegisterRequestModel,
   RegisterResponseModel,
+  UserResponseModel,
 } from "./auth.model";
 
 export const login = async (
@@ -29,4 +30,9 @@ export const register = async (
     .json<RegisterResponseModel>();
 
   return toDomain(userRegistered);
+};
+
+export const getProfile = async (): Promise<UserEntity> => {
+  const user = await apiClient.get("users/me").json<UserResponseModel>();
+  return toDomain(user);
 };

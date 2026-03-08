@@ -5,17 +5,13 @@
 
 export const colors = {
   // Paleta de marca (inspirada en el padel)
-  // primary: "#1B5E20", // Verde cancha
-  // primaryLight: "#4C8C4A", // Fondos sutiles, chips, badges
-  // primaryDark: "#003300", // Texto sobre fondo claro
-
   primary: "#ff8400", // Verde cancha
-  primaryLight: "#4C8C4A", // Fondos sutiles, chips, badges
-  primaryDark: "#003300", // Texto sobre fondo claro
+  primaryLight: "#FFB866", // Fondos sutiles, chips, badges
+  primaryDark: "#CC6A00", // Texto sobre fondo claro
 
-  secondary: "#FF6F00", // Naranja pelota - call-to-actions
-  secondaryLight: "#FFA040", // Fondos de tags, alertas informativas
-  secondaryDark: "#C43E00", // Texto de enlace secundario
+  secondary: "#FF5C00", // Naranja pelota - call-to-actions
+  secondaryLight: "#FF8A40", // Fondos de tags, alertas informativas
+  secondaryDark: "#CC4A00", // Texto de enlace secundario
 
   // Neutrales (fondos, textos, bordes)
   background: "#FAFAFA",

@@ -1,15 +1,15 @@
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { AuthStackParamList } from "./types";
-import Register from "../../features/auth/presentation/register";
-import Login from "../../features/auth/presentation/login";
+import { AUTH_STACK } from "./constants/auth-stack";
 
 const Stack = createNativeStackNavigator<AuthStackParamList>();
 
 function AuthStack() {
   return (
     <Stack.Navigator screenOptions={{ headerShown: false }}>
-      <Stack.Screen name="login" component={Login} />
-      <Stack.Screen name="register" component={Register} />
+      {AUTH_STACK.map(({ name, component }) => (
+        <Stack.Screen name={name} component={component} key={name} />
+      ))}
     </Stack.Navigator>
   );
 }

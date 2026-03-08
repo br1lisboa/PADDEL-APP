@@ -16,6 +16,7 @@ describe("Mapper de login", () => {
       "email",
       "name",
       "avatarUrl",
+      "createdAt",
     ]);
   });
 
@@ -26,6 +27,7 @@ describe("Mapper de login", () => {
       email: "test@email.com",
       name: "test",
       avatarUrl: "avatarUrl",
+      createdAt: "123-123-123",
     });
   });
 });

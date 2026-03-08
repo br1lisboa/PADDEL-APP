@@ -2,7 +2,13 @@ import Text from "../../../../shared/components/text";
 import Button from "../../../../shared/components/button";
 import ScreenLayout from "../../../../shared/components/screen-layout";
 import TextInput from "../../../../shared/components/form/text-input";
-import { StyleSheet, View } from "react-native";
+import {
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+  StyleSheet,
+  View,
+} from "react-native";
 import { spacing } from "../../../../shared/theme/token";
 import Divider from "../../../../shared/components/divider";
 import { Header } from "../../../../shared/components/header";
@@ -11,6 +17,8 @@ import { useNavigation } from "@react-navigation/native";
 import { useFormLogin } from "./useFormLogin";
 import { Snackbar } from "react-native-paper";
 
+const isIos = Platform.OS === "ios";
+
 function Login() {
   const { navigate } = useNavigation();
 
@@ -18,7 +26,7 @@ function Login() {
 
   return (
     <>
-      <ScreenLayout customStyle={style.container}>
+      <ScreenLayout customStyle={style.container} variant="scrollable">
         <Header
           logo="P"
           title="PadelMatch"
