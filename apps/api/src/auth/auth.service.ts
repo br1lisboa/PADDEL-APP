@@ -27,7 +27,7 @@ export class AuthService {
 
   async loginUser(dto: LoginDto): Promise<{
     accessToken: string;
-    user: Omit<User, 'passwordHash' | 'createdAt'>;
+    user: Omit<User, 'passwordHash'>;
   }> {
     const { email, password } = dto;
 

@@ -24,6 +24,7 @@ export class UserService {
         email: true,
         avatarUrl: true,
         passwordHash: true,
+        createdAt: true,
       },
     });
   }
@@ -31,7 +32,13 @@ export class UserService {
   async findById(id: string) {
     const user = await this.prisma.user.findUnique({
       where: { id },
-      select: { id: true, name: true, email: true, avatarUrl: true },
+      select: {
+        id: true,
+        name: true,
+        email: true,
+        avatarUrl: true,
+        createdAt: true,
+      },
     });
 
     if (!user) throw new NotFoundException('El usuario no existe');
