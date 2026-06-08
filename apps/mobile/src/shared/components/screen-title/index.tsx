@@ -9,10 +9,10 @@ const ScreenTitle = ({ title }: { title: string }) => {
 const style = StyleSheet.create({
   title: {
     fontSize: fontSize.xl,
-    //TODO > revisar que no tomo el w
     fontFamily: fontFamily.medium,
     fontWeight: fontWeight.medium,
     paddingVertical: spacing.xs,
+    lineHeight: fontSize.xxl,
   },
 });
 

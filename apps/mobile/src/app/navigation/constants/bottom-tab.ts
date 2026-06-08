@@ -1,10 +1,10 @@
 import { ComponentProps } from "react";
-import Friends from "../../../features/friends";
-import History from "../../../features/history";
-import Home from "../../../features/home";
-import ProfileNavigator from "../../../features/profile";
+import Friends from "../../../features/friends/presentation";
+import ProfileNavigator from "../../../features/profile/presentation";
 import { BottomTabStackParamList } from "../types";
 import { Ionicons } from "@expo/vector-icons";
+import History from "../../../features/history/presentation";
+import HomeNavigator from "../../../features/home/presentation";
 
 type BottomTabItems = {
   name: keyof BottomTabStackParamList;
@@ -15,9 +15,9 @@ type BottomTabItems = {
 
 export const BOTTOM_TAB_ITEMS = [
   {
-    name: "home",
+    name: "homeMain",
     label: "Home",
-    component: Home,
+    component: HomeNavigator,
     icon: "home-outline",
   },
   {

@@ -7,12 +7,15 @@ import {
   ViewStyle,
 } from "react-native";
 import { spacing } from "../../theme/token";
-import { SafeAreaView } from "react-native-safe-area-context";
+import {
+  SafeAreaView,
+  SafeAreaViewProps,
+} from "react-native-safe-area-context";
 import { ScreenLoading } from "../screen-loading";
 
 const isIos = Platform.OS === "ios";
 
-type ScreenLayoutProps = {
+type ScreenLayoutProps = SafeAreaViewProps & {
   children: React.ReactNode;
   customStyle?: StyleProp<ViewStyle>;
   isLoading?: boolean;
@@ -24,6 +27,7 @@ function ScreenLayout({
   customStyle,
   isLoading,
   variant = "default",
+  ...rest
 }: ScreenLayoutProps) {
   if (isLoading) return <ScreenLoading />;
 
@@ -37,7 +41,7 @@ function ScreenLayout({
           contentContainerStyle={[style.container_scrollable]}
           keyboardShouldPersistTaps="handled"
         >
-          <SafeAreaView style={[style.container, customStyle]}>
+          <SafeAreaView style={[style.container, customStyle]} {...rest}>
             {children}
           </SafeAreaView>
         </ScrollView>
@@ -46,7 +50,7 @@ function ScreenLayout({
   }
 
   return (
-    <SafeAreaView style={[style.container, customStyle]}>
+    <SafeAreaView style={[style.container, customStyle]} {...rest}>
       {children}
     </SafeAreaView>
   );

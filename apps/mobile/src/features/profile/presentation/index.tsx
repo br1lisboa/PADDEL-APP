@@ -1,7 +1,7 @@
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
-import { ProfileStackParamList } from "../../app/navigation/types";
-import Profile from "./presentation/profile";
-import EditProfile from "./presentation/edit-profile";
+import { ProfileStackParamList } from "../../../app/navigation/types";
+import Profile from "./profile";
+import EditProfile from "./edit-profile";
 
 const Stack = createNativeStackNavigator<ProfileStackParamList>();
 

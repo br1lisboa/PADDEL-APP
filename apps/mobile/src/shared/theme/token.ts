@@ -57,6 +57,12 @@ export const borderRadius = {
   full: 9999, // Círculos (avatares, FABs)
 } as const;
 
+export const borderWidth = {
+  xs: 1,
+  sm: 2,
+  md: 4,
+};
+
 // ── TIPOGRAFÍA ───────────────────────────────────────────
 
 export const fontSize = {
@@ -88,3 +94,10 @@ export const shadows = {
   md: "0px 2px 8px rgba(0, 0, 0, 0.10)", // Tarjetas
   lg: "0px 4px 16px rgba(0, 0, 0, 0.12)", // Modales, sheets
 } as const;
+
+// ── ICONS (CSS Icon Size) ──────────────────────
+export const iconSize = {
+  sm: 18,
+  md: 24,
+  lg: 28,
+};
